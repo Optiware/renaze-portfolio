@@ -256,9 +256,10 @@ const SkillsCompetencyTable = () => {
             },
             {
               type: "image",
-              content: "/src/assets/images/preuves/docker-setup.jpg",
+              content: "/images/preuves/docker-nginx.png",
               alt: "Configuration Docker avec conteneurs PHP, MySQL et Nginx"
             },
+            
             {
               type: "title",
               content: "Analyse de l'architecture du projet"
@@ -269,7 +270,7 @@ const SkillsCompetencyTable = () => {
             },
             {
               type: "image",
-              content: "/src/assets/images/preuves/laravel-architecture.jpg",
+              content: "/images/preuves/architecture.png",
               alt: "Structure MVC Laravel avec contrôleurs et vues Blade"
             }
           ],
@@ -301,9 +302,14 @@ const SkillsCompetencyTable = () => {
             },
             {
               type: "image",
-              content: "/src/assets/images/preuves/mysql-error-fix.jpg",
+              content: "/images/preuves/erreur-docker.png",
               alt: "Logs Docker et résolution de l'erreur MySQL SQLSTATE"
-            }
+            },
+            {
+              type: "image",
+              content: "/images/preuves/docker-compose-node-correction.png",
+              alt: "Configuration docker-compose."
+            },
           ],
           color: "from-purple-500 to-pink-500"
         }
@@ -333,7 +339,12 @@ const SkillsCompetencyTable = () => {
             },
             {
               type: "image",
-              content: "/src/assets/images/preuves/laravel-blade-formations.jpg",
+              content: "/images/preuves/blade-formation.png",
+              alt: "Interface Sty-Institute avec catégories de formations"
+            },
+            {
+              type: "image",
+              content: "/images/preuves/controller-formation.png",
               alt: "Interface Sty-Institute avec catégories de formations"
             },
             {
@@ -346,7 +357,7 @@ const SkillsCompetencyTable = () => {
             },
             {
               type: "image",
-              content: "/src/assets/images/preuves/react-components.jpg",
+              content: "/images/preuves/partie dynamique web.png",
               alt: "Composants React avec hooks pour l'affichage des formations"
             }
           ],
@@ -370,29 +381,29 @@ const SkillsCompetencyTable = () => {
           proofs: [
             {
               type: "title",
-              content: "Utilisation de GitLab et ClickUp"
+              content: "Gestion de planning"
             },
             {
               type: "paragraph",
-              content: "Suivi des tickets sur GitLab et ClickUp, travail en méthode Agile avec attribution de tâches, gestion des priorités et reporting de l'avancement au sein de l'équipe de développement."
+              content: "Dans le cadre du projet en groupe, j’ai participé activement au suivi de l’avancement à l’aide d’un diagramme de Gantt. Ce support m’a permis de visualiser les différentes étapes, d’identifier les dépendances entre les tâches et d’assurer une bonne répartition des ressources. J’ai également contribué à ajuster les délais lorsque des imprévus survenaient, afin de respecter la méthode agile mise en place dans l’équipe. Cette expérience m’a permis de développer ma capacité à planifier, prioriser et coordonner le travail collectif.",
             },
             {
               type: "image",
-              content: "/src/assets/images/preuves/gitlab-clickup.jpg",
-              alt: "Dashboard GitLab et ClickUp avec tickets et méthode Agile"
+              content: "/images/preuves/gantt_resappli.png",
+              alt: "planning GAntt"
             },
             {
               type: "title",
-              content: "Communication d'équipe via Slack"
+              content: "Communication d'équipe via teams"
             },
             {
               type: "paragraph",
-              content: "Collaboration quotidienne via Slack : partage d'avancement, demandes d'aide technique, retours constructifs de l'alternant. Ces échanges m'ont permis de développer mes compétences en travail d'équipe et en communication professionnelle."
+              content: "Pour assurer une collaboration fluide, nous avons utilisé Microsoft Teams comme outil principal de communication et de partage. J’ai participé aux réunions régulières où nous faisions le point sur l’avancement des tâches et redéfinissions les priorités en fonction des retours. J’ai également utilisé l’espace partagé pour déposer des documents, consulter les fichiers du projet et suivre les décisions prises collectivement. Cette organisation a renforcé la transparence au sein de l’équipe et a facilité l’application des principes de la méthode agile.",
             },
             {
               type: "image",
-              content: "/src/assets/images/preuves/slack-communication.jpg",
-              alt: "Échanges Slack avec l'équipe de développement"
+              content: "/images/preuves/travail_groupe_teams.png",
+              alt: "registre fichiers teams"
             }
           ],
           color: "from-indigo-500 to-blue-700"
@@ -403,32 +414,7 @@ const SkillsCompetencyTable = () => {
       category: "Mettre à disposition des utilisateurs un service informatique",
       icon: <Database className="text-yellow-400" size={20} />,
       skills: [
-        {
-          name: "Rédiger une documentation utilisateur",
-          levels: {
-            "Non acquise": false,
-            "Non maîtrise": false,
-            "Maîtrise partielle": true,
-            "Bonne maîtrise": false,
-            "Excellente maîtrise": false
-          },
-          proofs: [
-            {
-              type: "title",
-              content: "Rédaction de documentation utilisateur"
-            },
-            {
-              type: "paragraph",
-              content: "Création d'une documentation expliquant aux formateurs comment utiliser la plateforme Sty-Institute : recherche et filtres des formations, navigation via le carrousel, et consultation des cours. Cette documentation visait à rendre l'outil accessible même à des non-experts."
-            },
-            {
-              type: "image",
-              content: "/src/assets/images/preuves/documentation-user.jpg",
-              alt: "Documentation utilisateur pour la plateforme Sty-Institute"
-            }
-          ],
-          color: "from-purple-500 to-pink-500"
-        }
+        
       ]
     },
     {
@@ -455,20 +441,20 @@ const SkillsCompetencyTable = () => {
             },
             {
               type: "image",
-              content: "/src/assets/images/preuves/learning-technologies.jpg",
+              content: "/images/preuves/apprentissage symfony-2.png",
               alt: "Environnement d'apprentissage avec documentation Symfony et Laravel"
             },
             {
               type: "title",
-              content: "Bilan personnel"
+              content: "Environnement de travail"
             },
             {
               type: "paragraph",
-              content: "Analyse de mes points forts (adaptation rapide aux technologies, code validé par l'équipe) et axes de progression (mieux documenter le code, progresser sur du JavaScript complexe, demander de l'aide au bon moment)."
+              content: "Durant mon stage et mes entraînements, j’ai mis en place un environnement de travail complet et structuré pour répondre aux besoins du projet Sty-Institute. Pour la phase d’entraînement, j’ai utilisé PhpStorm afin de me familiariser avec Symfony et le développement backend. Dans le cadre du projet, j’ai travaillé principalement avec VS Code pour le développement en Laravel et React, associé à Docker et Docker Compose pour conteneuriser l’application et disposer d’un environnement identique à celui de l’entreprise. J’ai également utilisé GitLab pour le versionnement, ClickUp pour le suivi agile des tickets, et Slack pour la communication avec l’équipe. Cette organisation m’a permis de développer de bonnes pratiques professionnelles, de gagner en autonomie et d’apprendre à gérer différents outils collaboratifs indispensables dans un projet informatique.",
             },
             {
               type: "image",
-              content: "/src/assets/images/preuves/self-assessment.jpg",
+              content: "/images/preuves/environnement_projet.png",
               alt: "Bilan de compétences et axes de progression"
             }
           ],

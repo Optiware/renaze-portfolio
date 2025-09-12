@@ -14,6 +14,9 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
-    sourcemap: false
+    sourcemap: false,
+    chunkSizeWarningLimit: 1000,
+    // Ajout de la configuration base pour GitHub Pages
+    base: '/renaze-portfolio/'  // Remplace 'renaze-portfolio' par le nom de ton repository GitHub
   }
 })

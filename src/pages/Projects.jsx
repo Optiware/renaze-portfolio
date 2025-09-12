@@ -56,7 +56,7 @@ Les fonctionnalités incluent la gestion des utilisateurs, la recherche avancée
       team: '2 développeurs',
       github: 'https://github.com/renaze/ecommerce-platform',
       demo: 'https://ecommerce-demo.renaze.dev',
-      status: 'Terminé',
+      status: 'En développement',
       color: 'from-blue-600 to-purple-600'
     },
     {
@@ -160,7 +160,7 @@ Les fonctionnalités incluent les prévisions sur 7 jours, les alertes météo, 
       team: 'Solo',
       github: 'https://github.com/renaze/weather-dashboard',
       demo: 'https://weather.renaze.dev',
-      status: 'Terminé',
+      status: 'En développement',
       color: 'from-cyan-500 to-blue-500'
     }
   ];
@@ -193,9 +193,10 @@ Les fonctionnalités incluent les prévisions sur 7 jours, les alertes météo, 
 
   const ProjectCard = ({ project }) => (
     <div
-      className="bg-gray-800/50 backdrop-blur-sm rounded-2xl border border-gray-700 overflow-hidden hover:border-blue-400 transition-all duration-300 transform hover:scale-105 cursor-pointer group"
+      className="relative bg-gray-800/50 backdrop-blur-sm rounded-2xl border border-gray-700 overflow-hidden hover:border-blue-400 transition-all duration-300 transform hover:scale-105 cursor-pointer group"
       onClick={() => openProject(project)}
     >
+      {/* Image / Header du projet */}
       <div className={`h-48 bg-gradient-to-br ${project.color} opacity-80 relative overflow-hidden`}>
         <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-300"></div>
         <div className="absolute top-4 right-4">
@@ -205,8 +206,19 @@ Les fonctionnalités incluent les prévisions sur 7 jours, les alertes météo, 
             {project.status}
           </span>
         </div>
+
+        {/* 🔹 Bandeau si projet en développement */}
+        {project.status === "En développement" && (
+          <div className="absolute inset-0 flex items-center justify-center bg-black/70 backdrop-blur-sm z-10">
+            <span className="text-white text-lg font-bold px-4 py-2 bg-orange-600 rounded-lg shadow-lg">
+              🚧 En cours de développement
+            </span>
+          </div>
+        )}
       </div>
-      <div className="p-6">
+
+      {/* Contenu du projet */}
+      <div className={`p-6 ${project.status === "En développement" ? "blur-sm group-hover:blur-none transition" : ""}`}>
         <h3 className="text-xl font-bold text-white mb-3">{project.title}</h3>
         <p className="text-gray-300 mb-4 line-clamp-2">{project.shortDescription}</p>
         <div className="flex flex-wrap gap-2 mb-4">

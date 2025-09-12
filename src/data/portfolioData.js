@@ -10,22 +10,22 @@ export const skills = [
   { 
     icon: 'Code', 
     name: 'Frontend', 
-    techs: ['React', 'Vue.js', 'TypeScript', 'Tailwind CSS'] 
+    techs: ['React', 'React.js', 'javascript', 'Tailwind CSS'] 
   },
   { 
     icon: 'Database', 
     name: 'Backend', 
-    techs: ['Node.js', 'Python', 'MongoDB', 'PostgreSQL'] 
+    techs: ['Node.js', 'Python', 'Laravel','mariaDB'] 
   },
   { 
     icon: 'Smartphone', 
     name: 'Mobile', 
-    techs: ['React Native', 'Flutter', 'Ionic'] 
+    techs: ['React Native',] 
   },
   { 
     icon: 'Globe', 
     name: 'DevOps', 
-    techs: ['Docker', 'AWS', 'CI/CD', 'Git'] 
+    techs: ['Docker',  'CI/CD', 'Git'] 
   }
 ];
 
