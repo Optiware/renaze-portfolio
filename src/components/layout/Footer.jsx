@@ -1,6 +1,6 @@
-import React from 'react';
-import { Github, Linkedin, Mail } from 'lucide-react';
-import { personalInfo } from '../../data/portfolioData';
+import React from "react";
+import { Linkedin, Mail } from "lucide-react";
+import { personalInfo } from "../../data/portfolioData";
 
 const Footer = () => {
   return (
@@ -11,20 +11,26 @@ const Footer = () => {
             <span className="text-blue-400">R</span>ENAZE
           </div>
           <div className="flex space-x-6">
-            <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors duration-200">
-              <Github size={20} />
-            </a>
-            <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors duration-200">
+            {/* L'icône Github a été retirée pour éviter l'erreur de module */}
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-400 hover:text-blue-400 transition-colors duration-200"
+            >
               <Linkedin size={20} />
             </a>
-            <a href={`mailto:${personalInfo.email}`} className="text-gray-400 hover:text-blue-400 transition-colors duration-200">
+            <a
+              href={`mailto:${personalInfo.email}`}
+              className="text-gray-400 hover:text-blue-400 transition-colors duration-200"
+            >
               <Mail size={20} />
             </a>
           </div>
         </div>
         <div className="mt-8 pt-8 border-t border-gray-700 text-center">
           <p className="text-gray-400">
-            © 2025 {personalInfo.name}. Tous droits réservés.
+            © 2026 {personalInfo.name}. Tous droits réservés.
           </p>
         </div>
       </div>
