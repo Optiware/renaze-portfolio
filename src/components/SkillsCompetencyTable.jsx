@@ -122,7 +122,7 @@ const SkillsCompetencyTable = () => {
         {
           name: "Analyser les objectifs et les modalités d'organisation d'un projet",
           f: false,
-          s1: "/images/preuves/Preuve Stage 1 - preuve 4.pdf",
+          s1: false,
           s2: "/images/preuves/Preuve Stage 2 - preuve 3.pdf",
         },
         {

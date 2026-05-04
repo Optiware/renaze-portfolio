@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import {
   MapPin,
   Mail,
@@ -16,6 +16,8 @@ import {
   Code2,
   UserCircle,
   Eye,
+  ShieldCheck,
+  Cpu,
 } from "lucide-react";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
@@ -24,13 +26,23 @@ import "react-pdf/dist/Page/TextLayer.css";
 // Configuration de pdf.js worker
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.js`;
 
-const PDFViewer = ({ pdfUrl, isOpen, onClose }) => {
+const PDFViewer = ({ pdfConfig, onClose }) => {
   const [numPages, setNumPages] = useState(null);
   const [pageNumber, setPageNumber] = useState(1);
   const [scale, setScale] = useState(1.0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [useIframe, setUseIframe] = useState(false);
+  const [windowWidth, setWindowWidth] = useState(
+    typeof window !== "undefined" ? window.innerWidth : 1000,
+  );
+
+  // Écouteur pour adapter dynamiquement la taille du PDF à l'écran
+  useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   const onDocumentLoadSuccess = useCallback(({ numPages }) => {
     setNumPages(numPages);
@@ -50,15 +62,15 @@ const PDFViewer = ({ pdfUrl, isOpen, onClose }) => {
   const zoomIn = () => setScale((prev) => Math.min(2.0, prev + 0.2));
   const zoomOut = () => setScale((prev) => Math.max(0.5, prev - 0.2));
 
-  if (!isOpen) return null;
+  if (!pdfConfig.isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/95 z-50 flex flex-col">
+    <div className="fixed inset-0 bg-black/95 z-[100] flex flex-col backdrop-blur-sm">
       <div className="flex justify-between items-center p-4 bg-gray-900 border-b border-gray-700">
         <div className="flex items-center gap-4">
-          <h3 className="text-white font-bold text-lg">CV - Alexis RENAZE</h3>
+          <h3 className="text-white font-bold text-xl">{pdfConfig.title}</h3>
           {!useIframe && numPages && (
-            <span className="text-gray-300 text-sm">
+            <span className="text-gray-300 text-sm bg-gray-800 px-3 py-1 rounded-full">
               Page {pageNumber} sur {numPages}
             </span>
           )}
@@ -70,16 +82,16 @@ const PDFViewer = ({ pdfUrl, isOpen, onClose }) => {
               <button
                 onClick={goToPrevPage}
                 disabled={pageNumber <= 1}
-                className="text-white hover:text-blue-400 p-2 disabled:opacity-50"
+                className="text-white hover:text-blue-400 p-2 disabled:opacity-50 transition-colors"
               >
-                <ChevronLeft size={20} />
+                <ChevronLeft size={24} />
               </button>
               <button
                 onClick={goToNextPage}
                 disabled={pageNumber >= numPages}
-                className="text-white hover:text-blue-400 p-2 disabled:opacity-50"
+                className="text-white hover:text-blue-400 p-2 disabled:opacity-50 transition-colors"
               >
-                <ChevronRight size={20} />
+                <ChevronRight size={24} />
               </button>
               <div className="h-6 w-px bg-gray-600 mx-2"></div>
             </>
@@ -87,71 +99,78 @@ const PDFViewer = ({ pdfUrl, isOpen, onClose }) => {
 
           <button
             onClick={zoomOut}
-            className="text-white hover:text-blue-400 p-2"
+            className="text-white hover:text-blue-400 p-2 transition-colors"
           >
-            <ZoomOut size={20} />
+            <ZoomOut size={24} />
           </button>
-          <span className="text-white text-sm min-w-12 text-center">
+          <span className="text-white text-sm min-w-16 text-center font-medium">
             {Math.round(scale * 100)}%
           </span>
           <button
             onClick={zoomIn}
-            className="text-white hover:text-blue-400 p-2"
+            className="text-white hover:text-blue-400 p-2 transition-colors"
           >
-            <ZoomIn size={20} />
+            <ZoomIn size={24} />
           </button>
 
           <div className="h-6 w-px bg-gray-600 mx-2"></div>
 
           <a
-            href={pdfUrl}
-            download="CV_Alexis_RENAZE.pdf"
-            className="text-blue-400 hover:text-blue-300 p-2"
+            href={pdfConfig.url}
+            download={`${pdfConfig.title}.pdf`}
+            className="text-blue-400 hover:text-blue-300 p-2 transition-colors flex items-center gap-2"
+            title="Télécharger le fichier"
           >
-            <Download size={20} />
+            <Download size={24} />
           </a>
           <button
             onClick={onClose}
-            className="text-white hover:text-red-400 p-2"
+            className="text-white hover:text-red-500 bg-gray-800 hover:bg-gray-700 p-2 rounded-lg ml-2 transition-colors"
           >
-            <X size={20} />
+            <X size={24} />
           </button>
         </div>
       </div>
 
-      <div className="flex-1 overflow-auto bg-gray-100 flex justify-center items-start p-4">
+      <div className="flex-1 overflow-auto bg-gray-800 flex justify-center items-start p-6">
         {loading && !useIframe && (
-          <div className="flex flex-col items-center justify-center h-full text-gray-600">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mb-4"></div>
-            <p>Chargement du PDF...</p>
+          <div className="flex flex-col items-center justify-center h-full text-gray-400">
+            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500 mb-4"></div>
+            <p className="text-lg">
+              Chargement du document haute définition...
+            </p>
           </div>
         )}
 
         {error && !useIframe && (
-          <div className="flex flex-col items-center justify-center h-full text-red-600 bg-red-50 p-8 rounded-lg">
+          <div className="flex flex-col items-center justify-center h-full text-red-500 bg-red-500/10 p-8 rounded-xl border border-red-500/20">
             <AlertCircle size={48} className="mb-4" />
-            <p className="text-center mb-4">Impossible de charger le PDF.</p>
+            <p className="text-center mb-4 text-lg">
+              Impossible de charger le PDF avec le moteur de rendu.
+            </p>
             <button
               onClick={() => setUseIframe(true)}
-              className="px-4 py-2 bg-blue-600 text-white rounded"
+              className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-500 transition-colors"
             >
-              Essayer avec iframe
+              Forcer l'affichage natif
             </button>
           </div>
         )}
 
         {!useIframe && (
-          <div className="bg-white shadow-lg">
+          <div className="bg-white shadow-2xl rounded-lg overflow-hidden">
             <Document
-              file={pdfUrl}
+              file={pdfConfig.url}
               onLoadSuccess={onDocumentLoadSuccess}
               onLoadError={onDocumentLoadError}
               loading=""
               error=""
             >
+              {/* Le paramètre width calcule dynamiquement la taille pour occuper une grande partie de l'écran */}
               <Page
                 pageNumber={pageNumber}
                 scale={scale}
+                width={Math.min(windowWidth * 0.85, 1200)}
                 renderTextLayer={true}
                 renderAnnotationLayer={true}
               />
@@ -162,16 +181,10 @@ const PDFViewer = ({ pdfUrl, isOpen, onClose }) => {
         {useIframe && (
           <div className="w-full h-full flex justify-center">
             <iframe
-              src={pdfUrl}
-              className="w-full max-w-4xl h-full border-0 bg-white shadow-lg"
-              style={{
-                transform: `scale(${scale})`,
-                transformOrigin: "top center",
-                minHeight: "600px",
-              }}
-              title="CV Alexis RENAZE"
+              src={`${pdfConfig.url}#view=FitH`}
+              className="w-full max-w-5xl h-full border-0 bg-white shadow-2xl rounded-xl"
+              title={pdfConfig.title}
               onLoad={() => setLoading(false)}
-              onError={() => setError("Impossible de charger le PDF")}
             />
           </div>
         )}
@@ -181,7 +194,14 @@ const PDFViewer = ({ pdfUrl, isOpen, onClose }) => {
 };
 
 const AboutSection = () => {
-  const [showPDF, setShowPDF] = useState(false);
+  const [pdfConfig, setPdfConfig] = useState({
+    isOpen: false,
+    url: "",
+    title: "",
+  });
+
+  const openPDF = (url, title) => setPdfConfig({ isOpen: true, url, title });
+  const closePDF = () => setPdfConfig({ isOpen: false, url: "", title: "" });
 
   const cvData = {
     experiences: [
@@ -244,9 +264,27 @@ const AboutSection = () => {
       },
     ],
     certifications: [
-      { nom: "Pix", desc: "Compétences Numériques", icon: "⭐" },
-      { nom: "SecNumacadémie", desc: "Cybersécurité (ANSSI)", icon: "🛡️" },
-      { nom: "RGPD", desc: "Atelier CNIL", icon: "🔒" },
+      {
+        nom: "SecNumacadémie (ANSSI)",
+        desc: "Validation des 4 modules de cybersécurité avec plus de 80% de réussite.",
+        date: "Octobre 2024",
+        icon: <ShieldCheck size={28} className="text-emerald-400" />,
+        pdfUrl: "/images/certification/certif_1.pdf",
+      },
+      {
+        nom: "JavaScript Essentials 1",
+        desc: "Certification Cisco Networking Academy & OpenEDG JavaScript Institute.",
+        date: "Février 2025",
+        icon: <Code2 size={28} className="text-yellow-400" />,
+        pdfUrl: "/images/certification/certif_2.pdf",
+      },
+      {
+        nom: "Red Hat Linux Fundamentals",
+        desc: "Getting Started with Linux Fundamentals - Validation RH104 (RHA).",
+        date: "Avril 2025",
+        icon: <Terminal size={28} className="text-red-500" />,
+        pdfUrl: "/images/certification/certif_3.pdf",
+      },
     ],
   };
 
@@ -294,7 +332,12 @@ const AboutSection = () => {
 
               <div className="space-y-3">
                 <button
-                  onClick={() => setShowPDF(true)}
+                  onClick={() =>
+                    openPDF(
+                      "/cv/CV ALEXIS RENAZE SIO.pdf",
+                      "CV - Alexis RENAZE",
+                    )
+                  }
                   className="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-medium transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(37,99,235,0.3)] hover:shadow-[0_0_20px_rgba(37,99,235,0.5)] transform hover:-translate-y-0.5"
                 >
                   <Eye size={20} />
@@ -313,24 +356,22 @@ const AboutSection = () => {
 
             <div className="bg-gray-800/40 backdrop-blur-md rounded-3xl p-8 border border-gray-700/50 hover:border-purple-500/30 transition-all duration-300 shadow-xl">
               <h3 className="text-xl font-bold text-white flex items-center gap-2 mb-6">
-                <Award className="text-purple-400" size={24} />
-                Certifications
+                <Cpu className="text-purple-400" size={24} />
+                Atouts & Savoir-être
               </h3>
-              <div className="space-y-4">
-                {cvData.certifications.map((cert, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-4 bg-gray-900/50 p-4 rounded-xl border border-gray-700/50"
-                  >
-                    <span className="text-2xl">{cert.icon}</span>
-                    <div>
-                      <h4 className="text-white font-semibold text-sm">
-                        {cert.nom}
-                      </h4>
-                      <p className="text-gray-400 text-xs">{cert.desc}</p>
-                    </div>
-                  </div>
-                ))}
+              <div className="flex flex-wrap gap-3">
+                <span className="px-4 py-2 bg-gray-900 text-gray-300 rounded-lg text-sm border border-gray-700 shadow-inner">
+                  Rigoureux
+                </span>
+                <span className="px-4 py-2 bg-gray-900 text-gray-300 rounded-lg text-sm border border-gray-700 shadow-inner">
+                  Curieux
+                </span>
+                <span className="px-4 py-2 bg-gray-900 text-gray-300 rounded-lg text-sm border border-gray-700 shadow-inner">
+                  Travail en équipe
+                </span>
+                <span className="px-4 py-2 bg-gray-900 text-gray-300 rounded-lg text-sm border border-gray-700 shadow-inner">
+                  Adaptabilité
+                </span>
               </div>
             </div>
           </div>
@@ -437,13 +478,69 @@ const AboutSection = () => {
             </div>
           </div>
         </div>
+
+        {/* --- SECTION CERTIFICATIONS AVEC AFFICHAGE DIRECT ET BOUTON ZOOM --- */}
+        <div className="mt-16 pt-16 border-t border-gray-800">
+          <div className="mb-12 text-center">
+            <h3 className="text-3xl font-bold text-white mb-4 flex items-center justify-center gap-3">
+              <Award className="text-purple-400" size={32} /> Mes Certifications
+            </h3>
+            <p className="text-gray-400 text-lg">
+              Validations officielles de mes compétences techniques et de
+              sécurité.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {cvData.certifications.map((cert, idx) => (
+              <div
+                key={idx}
+                className="bg-gray-800/30 rounded-2xl p-6 border border-gray-700/50 hover:border-purple-500/40 transition-all duration-300 flex flex-col h-full group shadow-lg"
+              >
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="bg-gray-900/80 p-3 rounded-xl border border-gray-700 group-hover:scale-110 transition-transform duration-300">
+                    {cert.icon}
+                  </div>
+                  <div>
+                    <h4 className="text-white font-bold text-lg leading-tight mb-1">
+                      {cert.nom}
+                    </h4>
+                    <span className="text-purple-400 text-xs font-medium bg-purple-500/10 px-2 py-1 rounded-md">
+                      {cert.date}
+                    </span>
+                  </div>
+                </div>
+
+                <p className="text-gray-400 text-sm mb-6 flex-grow leading-relaxed">
+                  {cert.desc}
+                </p>
+
+                {/* PDF Miniature cliquable */}
+                <div className="relative w-full h-64 rounded-xl overflow-hidden border border-gray-700 bg-white mt-auto group-hover:border-purple-500/40 transition-colors shadow-inner">
+                  <iframe
+                    src={`${cert.pdfUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
+                    className="w-full h-full pointer-events-none"
+                    title={cert.nom}
+                  />
+
+                  <div
+                    className="absolute inset-0 z-10 cursor-pointer hover:bg-black/40 transition-all flex items-center justify-center bg-black/10"
+                    onClick={() => openPDF(cert.pdfUrl, cert.nom)}
+                    title="Agrandir le certificat"
+                  >
+                    <div className="opacity-0 group-hover:opacity-100 bg-blue-600 text-white p-4 rounded-full transform scale-75 group-hover:scale-100 transition-all shadow-[0_0_20px_rgba(37,99,235,0.6)] border border-blue-400 flex items-center gap-2">
+                      <ZoomIn size={24} />{" "}
+                      <span className="font-bold">Agrandir</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
-      <PDFViewer
-        pdfUrl="/cv/CV ALEXIS RENAZE SIO.pdf"
-        isOpen={showPDF}
-        onClose={() => setShowPDF(false)}
-      />
+      <PDFViewer pdfConfig={pdfConfig} onClose={closePDF} />
     </section>
   );
 };
