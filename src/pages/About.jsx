@@ -20,11 +20,15 @@ import {
   Cpu,
 } from "lucide-react";
 import { Document, Page, pdfjs } from "react-pdf";
+import { asset } from "../utils/asset";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 
-// Configuration de pdf.js worker
-pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.js`;
+// Worker local bundlé par Vite (compatible pdfjs-dist v5, sans dépendance CDN)
+pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+  "pdfjs-dist/build/pdf.worker.min.mjs",
+  import.meta.url,
+).toString();
 
 const PDFViewer = ({ pdfConfig, onClose }) => {
   const [numPages, setNumPages] = useState(null);
@@ -36,6 +40,18 @@ const PDFViewer = ({ pdfConfig, onClose }) => {
   const [windowWidth, setWindowWidth] = useState(
     typeof window !== "undefined" ? window.innerWidth : 1000,
   );
+
+  // Réinitialise l'état à chaque nouveau document ouvert
+  useEffect(() => {
+    if (pdfConfig.isOpen) {
+      setNumPages(null);
+      setPageNumber(1);
+      setScale(1.0);
+      setLoading(true);
+      setError(null);
+      setUseIframe(false);
+    }
+  }, [pdfConfig.isOpen, pdfConfig.url]);
 
   // Écouteur pour adapter dynamiquement la taille du PDF à l'écran
   useEffect(() => {
@@ -50,15 +66,15 @@ const PDFViewer = ({ pdfConfig, onClose }) => {
     setError(null);
   }, []);
 
-  const onDocumentLoadError = useCallback((error) => {
-    console.error("Erreur de chargement PDF:", error);
+  const onDocumentLoadError = useCallback((err) => {
+    console.error("Erreur de chargement PDF:", err);
     setLoading(false);
     setUseIframe(true);
   }, []);
 
   const goToPrevPage = () => setPageNumber((prev) => Math.max(1, prev - 1));
   const goToNextPage = () =>
-    setPageNumber((prev) => Math.min(numPages, prev + 1));
+    setPageNumber((prev) => (numPages ? Math.min(numPages, prev + 1) : prev));
   const zoomIn = () => setScale((prev) => Math.min(2.0, prev + 0.2));
   const zoomOut = () => setScale((prev) => Math.max(0.5, prev - 0.2));
 
@@ -269,21 +285,21 @@ const AboutSection = () => {
         desc: "Validation des 4 modules de cybersécurité avec plus de 80% de réussite.",
         date: "Octobre 2024",
         icon: <ShieldCheck size={28} className="text-emerald-400" />,
-        pdfUrl: "/images/certification/certif_1.pdf",
+        pdfUrl: asset("/images/certification/certif_1.pdf"),
       },
       {
         nom: "JavaScript Essentials 1",
         desc: "Certification Cisco Networking Academy & OpenEDG JavaScript Institute.",
         date: "Février 2025",
         icon: <Code2 size={28} className="text-yellow-400" />,
-        pdfUrl: "/images/certification/certif_2.pdf",
+        pdfUrl: asset("/images/certification/certif_2.pdf"),
       },
       {
         nom: "Red Hat Linux Fundamentals",
         desc: "Getting Started with Linux Fundamentals - Validation RH104 (RHA).",
         date: "Avril 2025",
         icon: <Terminal size={28} className="text-red-500" />,
-        pdfUrl: "/images/certification/certif_3.pdf",
+        pdfUrl: asset("/images/certification/certif_3.pdf"),
       },
     ],
   };
@@ -334,7 +350,7 @@ const AboutSection = () => {
                 <button
                   onClick={() =>
                     openPDF(
-                      "/cv/CV ALEXIS RENAZE SIO.pdf",
+                      asset("/cv/CV ALEXIS RENAZE SIO.pdf"),
                       "CV - Alexis RENAZE",
                     )
                   }
@@ -344,7 +360,7 @@ const AboutSection = () => {
                   Consulter mon CV
                 </button>
                 <a
-                  href="/cv/CV ALEXIS RENAZE SIO.pdf"
+                  href={asset("/cv/CV ALEXIS RENAZE SIO.pdf")}
                   download="CV_Alexis_RENAZE.pdf"
                   className="w-full py-3 bg-gray-700 hover:bg-gray-600 text-white rounded-xl font-medium transition-all duration-300 flex items-center justify-center gap-2 border border-gray-600 hover:border-gray-500"
                 >

@@ -19,7 +19,7 @@ const HeroSection = () => {
     }, 100);
 
     return () => clearInterval(typing);
-  }, []);
+  }, [fullText]);
 
   // Fonction pour naviguer vers la section projets
   const scrollToProjects = () => {
@@ -68,7 +68,10 @@ const HeroSection = () => {
 
         <div className="flex justify-center space-x-6 mt-12">
           <a
-            href="#"
+            href="https://github.com/Optiware"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
             className="text-gray-400 hover:text-blue-400 transition-colors duration-200"
           >
             <Github size={24} />
@@ -76,6 +79,7 @@ const HeroSection = () => {
 
           <a
             href={`mailto:${personalInfo.email}`}
+            aria-label="Envoyer un email"
             className="text-gray-400 hover:text-blue-400 transition-colors duration-200"
           >
             <Mail size={24} />

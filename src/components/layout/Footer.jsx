@@ -1,5 +1,5 @@
 import React from "react";
-import { Linkedin, Mail } from "lucide-react";
+import { Github, Mail } from "lucide-react";
 import { personalInfo } from "../../data/portfolioData";
 
 const Footer = () => {
@@ -11,17 +11,18 @@ const Footer = () => {
             <span className="text-blue-400">R</span>ENAZE
           </div>
           <div className="flex space-x-6">
-            {/* L'icône Github a été retirée pour éviter l'erreur de module */}
             <a
-              href="https://linkedin.com"
+              href="https://github.com/Optiware"
+              aria-label="GitHub"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-blue-400 transition-colors duration-200"
             >
-              <Linkedin size={20} />
+              <Github size={20} />
             </a>
             <a
               href={`mailto:${personalInfo.email}`}
+              aria-label="Envoyer un email"
               className="text-gray-400 hover:text-blue-400 transition-colors duration-200"
             >
               <Mail size={20} />

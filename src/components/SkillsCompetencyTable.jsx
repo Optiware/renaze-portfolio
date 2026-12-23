@@ -10,6 +10,7 @@ import {
   BookOpen,
   ExternalLink,
 } from "lucide-react";
+import { asset } from "../utils/asset";
 
 const SkillsCompetencyTable = () => {
   // Structure mise à jour : les coches actives contiennent le chemin exact du PDF
@@ -19,19 +20,19 @@ const SkillsCompetencyTable = () => {
       category: "Gérer le patrimoine informatique",
       icon: <Database size={20} />,
       theme: "from-blue-900/40 to-blue-800/20 text-blue-400 border-blue-500/30",
-      pdfUrl: "/E5 - Tableau de synthèse_rempli.pdf", // Lien global vers le tableau
+      pdfUrl: asset("/E5 - Tableau de synthèse_rempli.pdf"), // Lien global vers le tableau
       activities: [
         {
           name: "Recenser et identifier les ressources numériques",
           f: false,
-          s1: "/images/preuves/Preuve Stage 1 - preuve 1.pdf",
+          s1: asset("/images/preuves/Preuve Stage 1 - preuve 1.pdf"),
           s2: false,
         },
         {
           name: "Exploiter des référentiels, normes et standards adoptés par le prestataire",
           f: false,
           s1: false,
-          s2: "/images/preuves/Preuve Stage 2 - preuve 1.pdf",
+          s2: asset("/images/preuves/Preuve Stage 2 - preuve 1.pdf"),
         },
         {
           name: "Mettre en place et vérifier les niveaux d'habilitation associés à un service",
@@ -61,7 +62,7 @@ const SkillsCompetencyTable = () => {
       icon: <Wrench size={20} />,
       theme:
         "from-orange-900/40 to-orange-800/20 text-orange-400 border-orange-500/30",
-      pdfUrl: "/E5 - Tableau de synthèse_rempli.pdf",
+      pdfUrl: asset("/E5 - Tableau de synthèse_rempli.pdf"),
       activities: [
         {
           name: "Collecter, suivre et orienter des demandes",
@@ -72,14 +73,14 @@ const SkillsCompetencyTable = () => {
         {
           name: "Traiter des demandes concernant les services réseau et système, applicatifs",
           f: false,
-          s1: "/images/preuves/Preuve Stage 1 - preuve 2.pdf",
+          s1: asset("/images/preuves/Preuve Stage 1 - preuve 2.pdf"),
           s2: false,
         },
         {
           name: "Traiter des demandes concernant les applications",
           f: false,
           s1: false,
-          s2: "/images/preuves/Preuve Stage 2 - preuve 2.pdf",
+          s2: asset("/images/preuves/Preuve Stage 2 - preuve 2.pdf"),
         },
       ],
     },
@@ -89,7 +90,7 @@ const SkillsCompetencyTable = () => {
       icon: <Globe size={20} />,
       theme:
         "from-emerald-900/40 to-emerald-800/20 text-emerald-400 border-emerald-500/30",
-      pdfUrl: "/E5 - Tableau de synthèse_rempli.pdf",
+      pdfUrl: asset("/E5 - Tableau de synthèse_rempli.pdf"),
       activities: [
         {
           name: "Participer à la valorisation de l'image de l'organisation sur les médias numériques",
@@ -106,7 +107,7 @@ const SkillsCompetencyTable = () => {
         {
           name: "Participer à l'évolution d'un site Web exploitant les données de l'organisation",
           f: false,
-          s1: "/images/preuves/Preuve Stage 1 - preuve 3.pdf",
+          s1: asset("/images/preuves/Preuve Stage 1 - preuve 3.pdf"),
           s2: false,
         },
       ],
@@ -117,17 +118,17 @@ const SkillsCompetencyTable = () => {
       icon: <Briefcase size={20} />,
       theme:
         "from-purple-900/40 to-purple-800/20 text-purple-400 border-purple-500/30",
-      pdfUrl: "/E5 - Tableau de synthèse_rempli.pdf",
+      pdfUrl: asset("/E5 - Tableau de synthèse_rempli.pdf"),
       activities: [
         {
           name: "Analyser les objectifs et les modalités d'organisation d'un projet",
           f: false,
           s1: false,
-          s2: "/images/preuves/Preuve Stage 2 - preuve 3.pdf",
+          s2: asset("/images/preuves/Preuve Stage 2 - preuve 3.pdf"),
         },
         {
           name: "Planifier les activités",
-          f: "/images/preuves/Formation - preuve 1.pdf",
+          f: asset("/images/preuves/Formation - preuve 1.pdf"),
           s1: false,
           s2: false,
         },
@@ -144,7 +145,7 @@ const SkillsCompetencyTable = () => {
       category: "Mettre à disposition des utilisateurs un service informatique",
       icon: <Server size={20} />,
       theme: "from-rose-900/40 to-rose-800/20 text-rose-400 border-rose-500/30",
-      pdfUrl: "/E5 - Tableau de synthèse_rempli.pdf",
+      pdfUrl: asset("/E5 - Tableau de synthèse_rempli.pdf"),
       activities: [
         {
           name: "Réaliser les tests d'intégration et d'acceptation d'un service",
@@ -154,7 +155,7 @@ const SkillsCompetencyTable = () => {
         },
         {
           name: "Déployer un service",
-          f: "/images/preuves/Formation - preuve 2.pdf",
+          f: asset("/images/preuves/Formation - preuve 2.pdf"),
           s1: false,
           s2: false,
         },
@@ -172,18 +173,18 @@ const SkillsCompetencyTable = () => {
       icon: <BookOpen size={20} />,
       theme:
         "from-yellow-900/40 to-yellow-800/20 text-yellow-400 border-yellow-500/30",
-      pdfUrl: "/E5 - Tableau de synthèse_rempli.pdf",
+      pdfUrl: asset("/E5 - Tableau de synthèse_rempli.pdf"),
       activities: [
         // J'ai assigné ici le PDF Stage 1 preuve 4 et Formation 3 pour que ça colle au nombre de fichiers que tu as.
         {
           name: "Mettre en place son environnement d'apprentissage personnel",
           f: false,
-          s1: "/images/preuves/Preuve Stage 1 - preuve 4.pdf",
+          s1: asset("/images/preuves/Preuve Stage 1 - preuve 4.pdf"),
           s2: false,
         },
         {
           name: "Mettre en œuvre des outils et stratégies de veille informationnelle",
-          f: "/images/preuves/Formation - preuve 3.pdf",
+          f: asset("/images/preuves/Formation - preuve 3.pdf"),
           s1: false,
           s2: false,
         },
@@ -216,7 +217,7 @@ const SkillsCompetencyTable = () => {
         </p>
 
         <a
-          href="/E5 - Tableau de synthèse_rempli.pdf"
+          href={asset("/E5 - Tableau de synthèse_rempli.pdf")}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-3 px-8 py-3 bg-gray-800 hover:bg-gray-700 text-white rounded-full font-medium transition-all duration-300 border border-gray-600 hover:border-blue-400 shadow-lg"

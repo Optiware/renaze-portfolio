@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react'
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  // Option racine obligatoire pour les chemins sur GitHub Pages
+  base: '/renaze-portfolio/',
   plugins: [react()],
   optimizeDeps: {
     include: ['react', 'react-dom', 'lucide-react']
@@ -15,8 +17,6 @@ export default defineConfig({
     outDir: 'dist',
     assetsDir: 'assets',
     sourcemap: false,
-    chunkSizeWarningLimit: 1000,
-    // Ajout de la configuration base pour GitHub Pages
-    base: '/renaze-portfolio/'  // Remplace 'renaze-portfolio' par le nom de ton repository GitHub
+    chunkSizeWarningLimit: 1000
   }
 })
