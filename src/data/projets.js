@@ -40,6 +40,7 @@ export const projets = [
     ],
     tech: ['React', 'TypeScript', 'Three.js', 'Vitest'],
     couleur: '#10b981',
+    github: GITHUB + 'baie-3d',
     demo: asset('/demos/baie-3d/index.html'),
   },
   {
@@ -75,6 +76,7 @@ export const projets = [
     ],
     tech: ['React', 'TypeScript', 'Vite', 'Vitest'],
     couleur: '#eab308',
+    github: GITHUB + 'plan-ip',
     demo: asset('/demos/plan-ip/index.html'),
   },
   {
@@ -109,6 +111,7 @@ export const projets = [
     ],
     tech: ['Python', 'unittest', 'SSH', 'Linux'],
     couleur: '#ef4444',
+    github: GITHUB + 'log-vigie',
     demo: asset('/demos/log-vigie/index.html'),
   },
   {
