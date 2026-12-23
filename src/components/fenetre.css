@@ -1,0 +1,55 @@
+/* Fenêtre d'un projet, dans la dimension comme dans la version classique */
+.fenetre-fond { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; perspective: 1400px; }
+.fenetre {
+  display: flex; flex-direction: column; overflow: hidden;
+  width: min(1180px, 82vw); height: min(760px, 82vh);
+  background: #0b1120; color: #f8fafc; border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--projet) 55%, transparent);
+  box-shadow: 0 30px 90px rgb(0 0 0 / 0.55), 0 0 70px color-mix(in srgb, var(--projet) 32%, transparent);
+  animation: fenetre-arrive 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fenetre-grande { width: calc(100vw - 24px); height: calc(100dvh - 24px); }
+@keyframes fenetre-arrive {
+  from { opacity: 0; transform: translateZ(-900px) rotateX(16deg) rotateY(-14deg); }
+}
+.fenetre button { cursor: pointer; }
+.fenetre :focus-visible { outline: 2px solid var(--projet); outline-offset: 2px; }
+.fenetre-barre { display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 18px; background: #111827; border-bottom: 1px solid #1f2937; }
+.fenetre-pastille { width: 11px; height: 11px; border-radius: 50%; background: var(--projet); }
+.fenetre-barre h2 { flex: 1; margin-left: 4px; font-size: 1.02rem; font-weight: 700; }
+.fenetre-barre button { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 9px; color: #cbd5e1; }
+.fenetre-barre button:hover { background: #1f2937; color: #fff; }
+.fenetre-corps { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 290px; }
+.fenetre-grande .fenetre-infos { display: none; }
+.fenetre-grande .fenetre-corps { grid-template-columns: minmax(0, 1fr); }
+.fenetre-ecran { position: relative; min-width: 0; min-height: 0; background: #070b16; }
+.fenetre-ecran iframe { width: 100%; height: 100%; border: 0; display: block; }
+.fenetre-ecran figure { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.fenetre-ecran img { flex: 1; min-height: 0; width: 100%; object-fit: contain; padding: 14px 14px 4px; animation: image-arrive 0.3s ease-out; }
+@keyframes image-arrive { from { opacity: 0; } }
+.fenetre-ecran figcaption { display: flex; justify-content: space-between; padding: 8px 18px 12px; font-size: 0.9rem; color: #cbd5e1; }
+.galerie-fleche { position: absolute; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; margin-top: -30px; border-radius: 50%; background: rgb(17 24 39 / 0.85); border: 1px solid #374151; color: #fff; }
+.galerie-fleche:hover { background: var(--projet); color: #0b1120; }
+.galerie-fleche.gauche { left: 12px; }
+.galerie-fleche.droite { right: 12px; }
+.fenetre-infos { overflow-y: auto; padding: 22px 20px; border-left: 1px solid #1f2937; background: #111827; display: flex; flex-direction: column; gap: 18px; }
+.fenetre-accroche { font-size: 1.12rem; font-weight: 600; line-height: 1.4; text-wrap: balance; }
+.fenetre-infos ul { display: grid; gap: 10px; font-size: 0.92rem; line-height: 1.45; color: #cbd5e1; }
+.fenetre-infos li { padding-left: 16px; position: relative; }
+.fenetre-infos li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 6px; height: 6px; border-radius: 50%; background: var(--projet); }
+.fenetre-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+.fenetre-tech span { padding: 3px 9px; border-radius: 6px; font-size: 0.8rem; background: #1f2937; color: #e2e8f0; }
+.fenetre-infos a { margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px; border-radius: 9px; font-weight: 600; background: var(--projet); color: #0b1120; }
+.fenetre-infos a:hover { filter: brightness(1.12); }
+
+@media (max-width: 860px) {
+  .fenetre-fond { padding: 10px; }
+  .fenetre { width: 100%; height: calc(100dvh - 20px); }
+  .fenetre-corps { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .fenetre-grande .fenetre-corps { grid-template-rows: minmax(0, 1fr); }
+  .fenetre-infos { border-left: 0; border-top: 1px solid #1f2937; padding: 16px; gap: 14px; }
+  .fenetre-infos a { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fenetre, .fenetre-ecran img { animation: none; }
+}
